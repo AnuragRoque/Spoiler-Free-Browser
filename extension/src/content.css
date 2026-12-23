@@ -1,0 +1,74 @@
+/* Spoiler Free – injected on every page.
+   Every rule is gated on attributes the content script sets on <html>,
+   so nothing applies until protection is active for the site. */
+
+/* ---------- hidden text ---------- */
+html[data-sf-on] [data-sf]:not([data-sf-revealed]),
+html[data-sf-on][data-sf-ytwatch] :is(ytd-comments#comments, ytd-live-chat-frame):not([data-sf-revealed]) {
+  cursor: pointer !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  border-radius: 4px;
+  transition: filter .2s ease;
+}
+
+html[data-sf-on][data-sf-text="blur"] [data-sf]:not([data-sf-revealed]),
+html[data-sf-on][data-sf-ytwatch] :is(ytd-comments#comments, ytd-live-chat-frame):not([data-sf-revealed]) {
+  filter: blur(max(5px, .42em)) !important;
+  background-color: rgba(226, 54, 54, .14) !important;
+}
+
+html[data-sf-on][data-sf-text="redact"] [data-sf]:not([data-sf-revealed]),
+html[data-sf-on][data-sf-text="redact"] [data-sf]:not([data-sf-revealed]) * {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  text-decoration-color: transparent !important;
+  border-color: transparent !important;
+}
+html[data-sf-on][data-sf-text="redact"] [data-sf]:not([data-sf-revealed]) {
+  background: repeating-linear-gradient(-45deg, #2c2c31 0 6px, #222226 6px 12px) !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+html[data-sf-on][data-sf-text="redact"] [data-sf]:not([data-sf-revealed]) :is(img, svg, video, canvas, iframe) {
+  opacity: 0 !important;
+}
+
+/* ---------- thumbnails next to spoiler headlines / videos ---------- */
+html[data-sf-on]:not([data-sf-thumbs="off"]) [data-sf-card]:not([data-sf-revealed]) :is(img, video, canvas, [style*="background-image"]) {
+  filter: blur(var(--sf-thumb-blur, 24px)) !important;
+  transition: filter .2s ease;
+}
+html[data-sf-on][data-sf-thumbstyle="hide"]:not([data-sf-thumbs="off"]) [data-sf-card]:not([data-sf-revealed]) :is(img, video, canvas, [style*="background-image"]) {
+  filter: brightness(0) !important;
+}
+
+/* ---------- "All YouTube thumbnails" mode ---------- */
+html[data-sf-on][data-sf-yt][data-sf-thumbs="all"] :is(ytd-thumbnail, yt-thumbnail-view-model, ytd-playlist-thumbnail, yt-collection-thumbnail-view-model, ytd-video-preview, ytd-moving-thumbnail-renderer, ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2, .shortsLockupViewModelHostThumbnailContainer, ytd-reel-item-renderer, ytd-hero-playlist-thumbnail-renderer) :is(img, video),
+html[data-sf-on][data-sf-yt][data-sf-thumbs="all"] :is(.ytp-videowall-still-image, .ytp-autonav-endscreen-upnext-thumbnail, .ytp-ce-covering-image, .ytp-cued-thumbnail-overlay-image) {
+  filter: blur(var(--sf-thumb-blur, 24px)) !important;
+  transition: filter .2s ease;
+}
+html[data-sf-on][data-sf-yt][data-sf-thumbs="all"][data-sf-thumbstyle="hide"] :is(ytd-thumbnail, yt-thumbnail-view-model, ytd-playlist-thumbnail, yt-collection-thumbnail-view-model, ytd-video-preview, ytd-moving-thumbnail-renderer, ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2, .shortsLockupViewModelHostThumbnailContainer, ytd-reel-item-renderer, ytd-hero-playlist-thumbnail-renderer) :is(img, video),
+html[data-sf-on][data-sf-yt][data-sf-thumbs="all"][data-sf-thumbstyle="hide"] :is(.ytp-videowall-still-image, .ytp-autonav-endscreen-upnext-thumbnail, .ytp-ce-covering-image, .ytp-cued-thumbnail-overlay-image) {
+  filter: brightness(0) !important;
+}
+/* Hover reveal never applies to spoiler matches (unrevealed [data-sf-card]). */
+html[data-sf-on][data-sf-yt][data-sf-thumbs="all"][data-sf-hover] :is(ytd-thumbnail, yt-thumbnail-view-model, ytd-playlist-thumbnail, yt-collection-thumbnail-view-model, ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2, .shortsLockupViewModelHostThumbnailContainer, ytd-reel-item-renderer):hover :is(img, video):not([data-sf-card]:not([data-sf-revealed]) *),
+html[data-sf-on][data-sf-yt][data-sf-thumbs="all"][data-sf-hover] ytd-video-preview:not([data-sf-card]) :is(img, video),
+html[data-sf-on][data-sf-yt][data-sf-thumbs="all"][data-sf-hover] .ytp-videowall-still:not([data-sf-card]):hover .ytp-videowall-still-image {
+  filter: none !important;
+}
+
+/* ---------- "Blur every image on this site" ---------- */
+html[data-sf-on][data-sf-allimg] :is(img, video, canvas) {
+  filter: blur(var(--sf-thumb-blur, 24px)) !important;
+  transition: filter .2s ease;
+}
+html[data-sf-on][data-sf-allimg][data-sf-thumbstyle="hide"] :is(img, video, canvas) {
+  filter: brightness(0) !important;
+}
+html[data-sf-on][data-sf-allimg][data-sf-hover] :is(img, video, canvas):hover {
+  filter: none !important;
+}

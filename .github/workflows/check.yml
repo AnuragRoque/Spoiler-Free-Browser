@@ -1,0 +1,28 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Validate manifest.json
+        run: |
+          node -e '
+            const m = require("./extension/manifest.json");
+            if (m.manifest_version !== 3) throw new Error("manifest_version must be 3");
+            if (!/^\d+\.\d+\.\d+$/.test(m.version)) throw new Error("version must look like 1.2.3");
+            if (m.description.length > 132) throw new Error("description is over the Chrome Web Store limit of 132 characters");
+            console.log(m.name, m.version);
+          '
+
+      - name: Syntax-check scripts
+        run: find extension -name '*.js' -print0 | xargs -0 -n1 node --check

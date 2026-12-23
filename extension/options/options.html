@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spoiler Free – Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="hero">
+    <img src="../icons/icon128.png" alt="">
+    <div>
+      <h1>Spoiler Free</h1>
+      <p>Hide spoilers in text, headlines and thumbnails on every site.</p>
+    </div>
+    <label class="switch big" title="Protection on / off">
+      <input type="checkbox" id="enabled"><span></span>
+    </label>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>How much to hide</h2>
+      <div class="choices" id="scope">
+        <button data-v="sentence"><b>Just the sentence</b><span>“…the trailer is out. <i class="x">Doom is revealed to be…</i> Tickets go on sale…”</span></button>
+        <button data-v="block"><b>Whole paragraph</b><span>The full paragraph, headline or comment that mentions it.</span></button>
+        <button data-v="card"><b>Whole post / card</b><span>The entire article card, tweet, Reddit post or video tile.</span></button>
+      </div>
+      <p class="hint">On YouTube, X, Reddit, Facebook and Instagram the whole title / comment / post is always hidden — those sites redraw their text, so sentence-splitting would break them.</p>
+
+      <h3>Hidden text looks like</h3>
+      <div class="seg" id="textStyle">
+        <button data-v="blur">Blurred</button>
+        <button data-v="redact">Black bar</button>
+      </div>
+      <div class="sample">Example: <span class="sample-hit" id="sampleHit">Avengers: Doomsday ends with a huge twist</span> — click to reveal.</div>
+
+      <label class="row"><span><b>Click to reveal</b><small>Click hidden text or a hidden thumbnail to show it. The click won't open the link.</small></span>
+        <span class="switch"><input type="checkbox" id="clickReveal"><span></span></span></label>
+      <label class="row"><span><b>Blur YouTube comments on spoiler videos</b><small>Comments rarely say the movie's name, so the whole section is blurred when the video title matches.</small></span>
+        <span class="switch"><input type="checkbox" id="ytComments"><span></span></span></label>
+      <label class="row"><span><b>Show count on toolbar icon</b><small>Number of hidden items on the current tab.</small></span>
+        <span class="switch"><input type="checkbox" id="showBadge"><span></span></span></label>
+    </section>
+
+    <section class="card">
+      <h2>Thumbnails</h2>
+      <div class="seg" id="thumbMode">
+        <button data-v="off">Show all</button>
+        <button data-v="matched">Spoilers only</button>
+        <button data-v="all">All YouTube thumbnails</button>
+      </div>
+      <p class="hint" id="thumbHint"></p>
+      <div class="thumb-grid">
+        <div>
+          <h3>Style</h3>
+          <div class="seg" id="thumbStyle">
+            <button data-v="blur">Blur</button>
+            <button data-v="hide">Hide (black)</button>
+          </div>
+          <label class="slider" id="blurRow">
+            <span>Blur strength <output id="blurOut"></output></span>
+            <input type="range" id="thumbBlur" min="5" max="100" step="5">
+          </label>
+          <label class="row compact"><span><b>Unblur on hover</b><small>Only for "All YouTube" and per-site image blur, never for real spoiler matches.</small></span>
+            <span class="switch"><input type="checkbox" id="thumbHover"><span></span></span></label>
+        </div>
+        <div class="preview"><div class="pv-art" id="pvArt"><span>DOOMSDAY</span></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Your keywords</h2>
+      <p class="hint">One per line. Case doesn't matter, and spaces/dashes/colons are flexible: <code>Secret Wars</code> also catches <code>#SecretWars</code> and <code>secret-wars</code>. Advanced: wrap a line in slashes for a regular expression, e.g. <code>/thor (dies|is dead)/</code>.</p>
+      <textarea id="customTerms" rows="6" spellcheck="false" placeholder="Steve Rogers returns&#10;Thor dies&#10;/doom('s)? (mask|face) reveal/"></textarea>
+    </section>
+
+    <section class="card">
+      <h2>Movie presets</h2>
+      <p class="hint">Turn a preset on to block all its terms. Click a term to exclude it (e.g. if “Robert Downey Jr” is too broad for you).</p>
+      <div id="presets" class="preset-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Never hide these phrases</h2>
+      <p class="hint">Stops false alarms. Text matching these is ignored, so “Doomsday Clock” news stays visible while “Doomsday” is still blocked.</p>
+      <textarea id="ignoreTerms" rows="4" spellcheck="false"></textarea>
+    </section>
+
+    <section class="card two">
+      <div>
+        <h2>Paused sites</h2>
+        <p class="hint">Spoiler Free does nothing on these sites (one domain per line, subdomains included).</p>
+        <textarea id="disabledSites" rows="4" spellcheck="false" placeholder="marvel.com"></textarea>
+      </div>
+      <div>
+        <h2>Blur every image on</h2>
+        <p class="hint">For fan sites and subreddits where any picture could be a spoiler.</p>
+        <textarea id="imageBlurSites" rows="4" spellcheck="false" placeholder="reddit.com"></textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Test your filters</h2>
+      <p class="hint">Paste a headline or paragraph to see exactly what would be hidden.</p>
+      <textarea id="testInput" rows="3">Marvel dropped a new trailer today. Avengers: Doomsday shows Doctor Doom unmasked in the final shot. The Doomsday Clock moved forward by one second.</textarea>
+      <div class="test-out" id="testOut"></div>
+    </section>
+
+    <section class="card">
+      <h2>Backup</h2>
+      <div class="btns">
+        <button class="btn" id="exportBtn">Export settings</button>
+        <label class="btn ghost">Import settings<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+        <button class="btn ghost danger" id="resetBtn">Reset to defaults</button>
+      </div>
+      <p class="hint" id="backupMsg"></p>
+    </section>
+
+    <section class="card">
+      <h2>Keyboard shortcuts</h2>
+      <ul class="keys">
+        <li><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> open the popup</li>
+        <li><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> protection on / off</li>
+        <li><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> cycle thumbnails: show → spoilers only → all</li>
+      </ul>
+      <p class="hint">Change them at <code>chrome://extensions/shortcuts</code>.</p>
+    </section>
+  </main>
+
+  <p class="saved" id="saved">Saved</p>
+
+  <script src="../src/shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

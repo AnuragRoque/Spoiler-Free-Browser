@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check the tag matches manifest.json
+        run: |
+          version=$(node -p 'require("./extension/manifest.json").version')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match manifest version $version"
+            exit 1
+          fi
+
+      - name: Package the extension
+        run: cd extension && zip -r -X "../spoiler-free-$GITHUB_REF_NAME.zip" . -x '.*'
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "spoiler-free-$GITHUB_REF_NAME.zip" \
+            --title "Spoiler Free $GITHUB_REF_NAME" --generate-notes

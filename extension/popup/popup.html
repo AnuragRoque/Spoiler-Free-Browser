@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Spoiler Free</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="../icons/icon48.png" alt="">
+      <div>
+        <h1>Spoiler Free</h1>
+        <p id="tagline">Protection is on</p>
+      </div>
+    </div>
+    <label class="switch" title="Turn protection on / off (Alt+Shift+X)">
+      <input type="checkbox" id="enabled"><span></span>
+    </label>
+  </header>
+
+  <section class="card status" id="status">
+    <div class="count">
+      <strong id="count">0</strong>
+      <span id="countLabel">hidden on <b id="host">this page</b></span>
+    </div>
+    <div class="row-btns" id="pageBtns">
+      <button id="revealAll" class="btn">Reveal all</button>
+      <button id="siteToggle" class="btn ghost">Pause on this site</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="sec-head"><h2>Thumbnails</h2><kbd>Alt+Shift+T</kbd></div>
+    <div class="seg" id="thumbMode">
+      <button data-v="off">Show</button>
+      <button data-v="matched">Spoilers only</button>
+      <button data-v="all">All YouTube</button>
+    </div>
+    <div class="thumb-row">
+      <div class="preview"><div class="pv-art" id="pvArt"><span>DOOMSDAY</span></div></div>
+      <div class="thumb-ctrl">
+        <div class="seg small" id="thumbStyle">
+          <button data-v="blur">Blur</button>
+          <button data-v="hide">Hide</button>
+        </div>
+        <label class="slider" id="blurRow">
+          <span>Blur strength <output id="blurOut">60%</output></span>
+          <input type="range" id="thumbBlur" min="5" max="100" step="5">
+        </label>
+      </div>
+    </div>
+    <label class="check"><input type="checkbox" id="thumbHover"> Unblur on hover <small>(never for spoilers)</small></label>
+    <label class="check"><input type="checkbox" id="imageBlurSite"> Blur every image on <b class="host-name">this site</b></label>
+  </section>
+
+  <section class="card">
+    <h2>Hide anything mentioning…</h2>
+    <form id="addForm" class="add">
+      <input id="term" placeholder="Add a word or phrase" maxlength="100" autocomplete="off">
+      <button class="btn" type="submit">Add</button>
+    </form>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="card">
+    <h2>Protect me from</h2>
+    <div class="presets" id="presets"></div>
+  </section>
+
+  <footer>
+    <a href="#" id="openOptions">All settings</a>
+    <span>Tip: select text → right-click → hide</span>
+  </footer>
+
+  <script src="../src/shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

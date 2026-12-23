@@ -1,0 +1,26 @@
+name: Idea or new preset
+description: Suggest a feature, a site to support better, or a preset for an upcoming movie, show or game.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of idea?
+      options:
+        - New preset
+        - New feature
+        - Better support for a website
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Describe it
+      description: For a preset, list the release date and the terms it should block. For a website, include its URL.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help?

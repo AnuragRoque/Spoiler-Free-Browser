@@ -1,0 +1,51 @@
+name: Bug report
+description: A spoiler slipped through, something was hidden by mistake, or a page broke.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please blur or crop any spoilers in screenshots so nobody else gets spoiled.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong?
+      options:
+        - A spoiler was not hidden
+        - Something was hidden that shouldn't be
+        - A website looks or behaves broken
+        - The popup or settings page
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      description: Where it happened. Leave out anything private.
+      placeholder: https://www.youtube.com/watch?v=…
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      description: What you expected, what you saw instead, and the text or keyword involved.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+      placeholder: e.g. Chrome on Windows 11, Edge on macOS
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Spoiler Free version
+      description: Shown on the extension's card in chrome://extensions.
+      placeholder: 1.0.0
+  - type: textarea
+    id: settings
+    attributes:
+      label: Relevant settings
+      description: How much to hide (sentence / paragraph / card), thumbnail mode, presets and custom keywords involved.
